@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "00_p_Azure_extract"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d1c36bc4-fde1-a4e6-48c6-b37a484520a1"
+  }
+}
