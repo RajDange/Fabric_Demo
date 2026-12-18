@@ -1,0 +1,191 @@
+table gold_fact_sales
+	lineageTag: cc75455f-f80e-43a3-9d47-70639956dcc3
+	sourceLineageTag: [dbo].[gold_fact_sales]
+
+	measure 'Net Sales' = ```
+			SUM ( gold_fact_sales[net_amount] )
+			
+			```
+		lineageTag: 9c344385-32e9-4f94-ab16-6bbaf3611738
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Orders = ```
+			DISTINCTCOUNT ( gold_fact_sales[order_id] )
+			
+			```
+		formatString: 0
+		lineageTag: 581cfea6-dc65-4a56-9560-316d2c23b1e8
+
+		changedProperty = Name
+
+	measure 'Avg Order Value' = ```
+			DIVIDE ( [Net Sales], [Orders] )
+			
+			```
+		lineageTag: 56949c1c-dc3b-4f46-bec9-56e4e438ab26
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'UPI Share %' = ```
+			
+			    DIVIDE (
+			        CALCULATE ( [Orders], gold_fact_sales[payment_method] = "UPI" ),
+			        [Orders]
+			    )
+			
+			```
+		lineageTag: 4a0b4990-5a46-45cf-992b-153113015fd8
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales Cr' = ```
+			DIVIDE ( [Net Sales], 1e7 )
+			
+			```
+		lineageTag: 4b587984-2926-40b1-9e04-37825f694ee8
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Sales L' = DIVIDE ( [Net Sales], 1e5 )
+		lineageTag: 5a0eb6fd-47df-4061-aec2-0c974de98cdb
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: string
+		lineageTag: ff3ab7f9-9aee-49b0-9374-53c1d5d2cd70
+		sourceLineageTag: order_id
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c3c8d149-55b7-4fec-acab-07a281e7fc53
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4282e13d-15ab-43bf-a9ea-7dc35cdf0567
+		sourceLineageTag: order_date
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: string
+		lineageTag: 7470c703-93bc-4bfb-8c40-c8f1ddb4c185
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 219c212c-5af0-4c92-85c2-569e8e7439bf
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel
+		dataType: string
+		lineageTag: 84c4b570-8a3b-4d2c-bf00-cd7ef53eacee
+		sourceLineageTag: channel
+		summarizeBy: none
+		sourceColumn: channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 7b313fc5-af13-44c6-8266-1c44898f802a
+		sourceLineageTag: payment_method
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: a47146d3-a6d1-43f7-a09b-4fe1da467980
+		sourceLineageTag: quantity
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d2d3611b-ec87-4e3f-9ed8-1f1bf0b947eb
+		sourceLineageTag: unit_price
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column gross_amount
+		dataType: double
+		lineageTag: 3c23e188-9910-4b85-b28d-52f3b44f749f
+		sourceLineageTag: gross_amount
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: a21ad375-f137-4319-bab2-ef697c69d668
+		sourceLineageTag: discount_amount
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_amount
+		dataType: double
+		lineageTag: 1742a2ba-6cbd-49ba-9350-b4eed2ff3747
+		sourceLineageTag: net_amount
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_fact_sales = entity
+		mode: directLake
+		source
+			entityName: gold_fact_sales
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Demo'
+

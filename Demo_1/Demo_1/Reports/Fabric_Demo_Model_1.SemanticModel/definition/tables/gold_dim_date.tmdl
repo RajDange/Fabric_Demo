@@ -1,0 +1,93 @@
+table gold_dim_date
+	lineageTag: 7170249d-2c4c-463b-88b6-5946e87d5a54
+	sourceLineageTag: [dbo].[gold_dim_date]
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: General Date
+		lineageTag: cc256675-a77d-461b-a79e-8ad8b6a80de6
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 95a68aaf-f98c-42f5-93e5-c1916ee5f79d
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b681314-7350-4b72-8a1e-981ba94d6b43
+		sourceLineageTag: year
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c8ed27b-f8cc-4d52-b915-94c3fe815a83
+		sourceLineageTag: month_no
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 6ffed6af-838b-417a-8819-bcf8c5072142
+		sourceLineageTag: month_name
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: fiscal_month_no
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column weekday
+		dataType: string
+		lineageTag: b41132a8-78b4-4be5-b579-312e681a2ef6
+		sourceLineageTag: weekday
+		summarizeBy: none
+		sourceColumn: weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: string
+		lineageTag: 2e2f4745-1bfc-4708-b11a-c089f4719f59
+		sourceLineageTag: fiscal_year
+		summarizeBy: none
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ea72aa9-7857-4a69-87fc-d470f9fcdff4
+		sourceLineageTag: fiscal_month_no
+		summarizeBy: none
+		sourceColumn: fiscal_month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_date = entity
+		mode: directLake
+		source
+			entityName: gold_dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Demo'
+

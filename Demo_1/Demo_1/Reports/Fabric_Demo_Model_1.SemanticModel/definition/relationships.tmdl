@@ -1,0 +1,12 @@
+relationship 2757b871-4d7b-a454-d130-1084ee2fc564
+	fromColumn: gold_fact_sales.customer_id
+	toColumn: gold_dim_customer.customer_id
+
+relationship 3cef6423-6461-9c53-b4f8-b0083906d40a
+	fromColumn: gold_fact_sales.date_key
+	toColumn: gold_dim_date.date_key
+
+relationship aa0a2283-6f87-683c-920f-098a9f8bd350
+	fromColumn: gold_fact_sales.product_id
+	toColumn: gold_dim_product.product_id
+

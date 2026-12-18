@@ -1,0 +1,50 @@
+table gold_dim_product
+	lineageTag: e8269fdf-f72b-473a-9110-3958f6287ac5
+	sourceLineageTag: [dbo].[gold_dim_product]
+
+	column product_id
+		dataType: string
+		lineageTag: 6d5ac7b8-e9f5-4fe9-9556-f9562bd28113
+		sourceLineageTag: product_id
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 69bfaf13-b8c6-463b-87ac-d2c974806cbd
+		sourceLineageTag: product_name
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 04c8da5b-9a10-48b8-b6cc-05f12866c0a1
+		sourceLineageTag: category
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 6998d1f9-14d2-43c7-8ace-c2ad999335e6
+		sourceLineageTag: unit_price
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition gold_dim_product = entity
+		mode: directLake
+		source
+			entityName: gold_dim_product
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Demo'
+

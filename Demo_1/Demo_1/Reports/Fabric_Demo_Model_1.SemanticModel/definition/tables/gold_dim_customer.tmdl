@@ -1,0 +1,57 @@
+table gold_dim_customer
+	lineageTag: d1a7ffbc-96fc-4bbc-b620-07aa12478db2
+	sourceLineageTag: [dbo].[gold_dim_customer]
+
+	column customer_id
+		dataType: string
+		lineageTag: 3fb9ba82-14f6-4408-ac7b-723aeaf9d5f3
+		sourceLineageTag: customer_id
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_name
+		dataType: string
+		lineageTag: 2c450604-9573-4bec-8c0f-4e2f000a135e
+		sourceLineageTag: customer_name
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: fb2f2874-f7f0-45b1-918f-d87a576baa4b
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 2358f36d-bc98-4620-bf06-b32db690b27a
+		sourceLineageTag: state
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 689c82bf-1eef-4764-a1de-40ecce26f85d
+		sourceLineageTag: signup_date
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_dim_customer = entity
+		mode: directLake
+		source
+			entityName: gold_dim_customer
+			schemaName: dbo
+			expressionSource: 'DirectLake - LH_Demo'
+
